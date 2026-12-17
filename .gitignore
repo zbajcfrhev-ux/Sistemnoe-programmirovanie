@@ -1,0 +1,21 @@
+# Виртуальные окружения Python
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Инструменты и IDE
+.idea/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini

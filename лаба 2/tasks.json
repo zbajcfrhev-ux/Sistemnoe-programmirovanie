@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "operation": "copy",
+    "source": "demo/source/hello.txt",
+    "schedule": "daily:10:00",
+    "destination": "demo/backup",
+    "enabled": true,
+    "created_at": "2026-12-17T19:02:28",
+    "last_run": "2026-12-17T19:02:29",
+    "next_run": "2026-12-18T10:00:00"
+  },
+  {
+    "id": 2,
+    "operation": "move",
+    "source": "demo/source/hello.txt",
+    "schedule": "weekly:fri:18:30",
+    "destination": "demo/moved/hello.txt",
+    "enabled": true,
+    "created_at": "2026-12-17T19:02:28",
+    "last_run": "2026-12-17T19:02:29",
+    "next_run": "2026-12-18T18:30:00"
+  },
+  {
+    "id": 3,
+    "operation": "archive",
+    "source": "demo/source/docs",
+    "schedule": "monthly:1:09:00",
+    "destination": "demo/archives",
+    "enabled": true,
+    "created_at": "2026-12-17T19:02:28",
+    "last_run": "2026-12-17T19:02:29",
+    "next_run": "2027-01-01T09:00:00"
+  }
+]

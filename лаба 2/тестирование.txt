@@ -1,0 +1,391 @@
+Практическая работа № 2 «Разработка файлового шедулера»
+Протокол тестирования (фактический вывод программы)
+
+Интерпретатор: Python 3.14.10 (Windows)
+Рабочий каталог: Практическая работа 2
+Формат запуска: python -m file_scheduler.main <команда> [параметры]
+
+Исходные файлы демонстрации:
+  demo/source/hello.txt      — «Привет, файловый шедулер!»
+  demo/source/docs/readme.txt — «Документация файлового шедулера.»
+
+======================================================================
+1. ДОБАВЛЕНИЕ ЗАДАЧ (add)
+======================================================================
+
+> python -m file_scheduler.main add -o copy -s demo/source/hello.txt -d demo/backup -t daily:10:00
+Задача добавлена:
+#1 | операция: copy (копирование)
+    расписание: daily:10:00 — ежедневно в 10:00
+    источник: demo/source/hello.txt
+    назначение: demo/backup
+    следующее выполнение: 2026-12-18T10:00:00
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+> python -m file_scheduler.main add -o move -s demo/source/hello.txt -d demo/moved/hello.txt -t weekly:fri:18:30
+Задача добавлена:
+#2 | операция: move (перемещение)
+    расписание: weekly:fri:18:30 — еженедельно (пятница) в 18:30
+    источник: demo/source/hello.txt
+    назначение: demo/moved/hello.txt
+    следующее выполнение: 2026-12-18T18:30:00
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+> python -m file_scheduler.main add -o archive -s demo/source/docs -d demo/archives -t monthly:1:09:00
+Задача добавлена:
+#3 | операция: archive (архивирование)
+    расписание: monthly:1:09:00 — ежемесячно, 1-го числа в 09:00
+    источник: demo/source/docs
+    назначение: demo/archives
+    следующее выполнение: 2027-01-01T09:00:00
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+> python -m file_scheduler.main add -o delete -s demo/moved/hello.txt -t once:2026-12-20:12:00
+Задача добавлена:
+#4 | операция: delete (удаление)
+    расписание: once:2026-12-20:12:00 — однократно 2026-12-20 в 12:00
+    источник: demo/moved/hello.txt
+    назначение: —
+    следующее выполнение: 2026-12-20T12:00:00
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+======================================================================
+2. ПРОСМОТР СПИСКА ЗАДАЧ (view)
+======================================================================
+
+> python -m file_scheduler.main view
+Всего задач: 4
+#1 | операция: copy (копирование)
+    расписание: daily:10:00 — ежедневно в 10:00
+    источник: demo/source/hello.txt
+    назначение: demo/backup
+    следующее выполнение: 2026-12-18T10:00:00
+    последнее выполнение: —
+    статус: активна
+------------------------------------------------------------
+#2 | операция: move (перемещение)
+    расписание: weekly:fri:18:30 — еженедельно (пятница) в 18:30
+    источник: demo/source/hello.txt
+    назначение: demo/moved/hello.txt
+    следующее выполнение: 2026-12-18T18:30:00
+    последнее выполнение: —
+    статус: активна
+------------------------------------------------------------
+#3 | операция: archive (архивирование)
+    расписание: monthly:1:09:00 — ежемесячно, 1-го числа в 09:00
+    источник: demo/source/docs
+    назначение: demo/archives
+    следующее выполнение: 2027-01-01T09:00:00
+    последнее выполнение: —
+    статус: активна
+------------------------------------------------------------
+#4 | операция: delete (удаление)
+    расписание: once:2026-12-20:12:00 — однократно 2026-12-20 в 12:00
+    источник: demo/moved/hello.txt
+    назначение: —
+    следующее выполнение: 2026-12-20T12:00:00
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+======================================================================
+3. НЕМЕДЛЕННОЕ ВЫПОЛНЕНИЕ ЗАДАЧ (run)
+======================================================================
+
+> python -m file_scheduler.main run --id 1
+Задача #1 (copy) выполнена успешно.
+Следующее выполнение: 2026-12-18T10:00:00
+[код возврата: 0]
+
+Проверка: файл demo/backup/hello.txt создан (копирование выполнено).
+
+> python -m file_scheduler.main run --id 2
+Задача #2 (move) выполнена успешно.
+Следующее выполнение: 2026-12-18T18:30:00
+[код возврата: 0]
+
+Проверка: demo/source/hello.txt отсутствует, demo/moved/hello.txt существует (перемещение выполнено).
+
+> python -m file_scheduler.main run --id 3
+Задача #3 (archive) выполнена успешно.
+Следующее выполнение: 2027-01-01T09:00:00
+[код возврата: 0]
+
+Проверка: архив demo/archives/docs.zip создан; содержимое: ['docs/readme.txt']; текст readme.txt: «Документация файлового шедулера.».
+
+> python -m file_scheduler.main run --id 4
+Задача #4 (delete) выполнена успешно.
+Следующее выполнение: —
+[код возврата: 0]
+
+Проверка: demo/moved/hello.txt удалён (удаление выполнено), задача once отключена.
+
+> python -m file_scheduler.main view
+Всего задач: 4
+#1 | операция: copy (копирование)
+    расписание: daily:10:00 — ежедневно в 10:00
+    источник: demo/source/hello.txt
+    назначение: demo/backup
+    следующее выполнение: 2026-12-18T10:00:00
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: активна
+------------------------------------------------------------
+#2 | операция: move (перемещение)
+    расписание: weekly:fri:18:30 — еженедельно (пятница) в 18:30
+    источник: demo/source/hello.txt
+    назначение: demo/moved/hello.txt
+    следующее выполнение: 2026-12-18T18:30:00
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: активна
+------------------------------------------------------------
+#3 | операция: archive (архивирование)
+    расписание: monthly:1:09:00 — ежемесячно, 1-го числа в 09:00
+    источник: demo/source/docs
+    назначение: demo/archives
+    следующее выполнение: 2027-01-01T09:00:00
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: активна
+------------------------------------------------------------
+#4 | операция: delete (удаление)
+    расписание: once:2026-12-20:12:00 — однократно 2026-12-20 в 12:00
+    источник: demo/moved/hello.txt
+    назначение: —
+    следующее выполнение: —
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: отключена
+[код возврата: 0]
+
+======================================================================
+4. ОБРАБОТКА ОШИБОК
+======================================================================
+
+4.1. Задача с несуществующим источником
+> python -m file_scheduler.main add -o copy -s demo/source/missing.txt -d demo/backup -t daily:10:00
+Задача добавлена:
+#5 | операция: copy (копирование)
+    расписание: daily:10:00 — ежедневно в 10:00
+    источник: demo/source/missing.txt
+    назначение: demo/backup
+    следующее выполнение: 2026-12-18T10:00:00
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+> python -m file_scheduler.main run --id 5
+Задача #5 (copy) завершилась с ошибкой. Подробности в журнале.
+[код возврата: 1]
+
+4.2. Неверное расписание
+> python -m file_scheduler.main add -o copy -s demo/backup/hello.txt -d demo/backup/copy2.txt -t daily:99:00
+Ошибка: недопустимое время '99:00': часы 00–23, минуты 00–59
+[код возврата: 1]
+
+4.3. Не указано назначение для копирования
+> python -m file_scheduler.main add -o copy -s demo/backup/hello.txt -t daily:10:00
+Ошибка: для операции 'copy' необходимо указать назначение (--destination)
+[код возврата: 1]
+
+4.4. Несуществующий номер задачи
+> python -m file_scheduler.main run --id 99
+Ошибка: задача #99 не найдена.
+[код возврата: 1]
+
+> python -m file_scheduler.main delete --id 5
+Задача #5 (copy) удалена.
+[код возврата: 0]
+
+======================================================================
+5. ВЫПОЛНЕНИЕ ЗАДАЧ, ВРЕМЯ КОТОРЫХ НАСТУПИЛО (run-pending)
+======================================================================
+
+> python -m file_scheduler.main add -o copy -s demo/backup/hello.txt -d demo/backup/hello_pending.txt -t interval:1s
+Задача добавлена:
+#5 | операция: copy (копирование)
+    расписание: interval:1s — каждые 1 с
+    источник: demo/backup/hello.txt
+    назначение: demo/backup/hello_pending.txt
+    следующее выполнение: 2026-12-17T19:02:31
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+Ожидание 1,2 с...
+> python -m file_scheduler.main run-pending
+Задача #5 (copy) выполнена успешно.
+[код возврата: 0]
+
+Проверка: файл demo/backup/hello_pending.txt создан.
+
+> python -m file_scheduler.main delete --id 5
+Задача #5 (copy) удалена.
+[код возврата: 0]
+
+======================================================================
+6. ЗАПУСК ЦИКЛА ШЕДУЛЕРА (start)
+======================================================================
+
+> python -m file_scheduler.main add -o copy -s demo/backup/hello.txt -d demo/backup/hello_start.txt -t interval:1s
+Задача добавлена:
+#5 | операция: copy (копирование)
+    расписание: interval:1s — каждые 1 с
+    источник: demo/backup/hello.txt
+    назначение: demo/backup/hello_start.txt
+    следующее выполнение: 2026-12-17T19:02:33
+    последнее выполнение: —
+    статус: активна
+[код возврата: 0]
+
+> python -m file_scheduler.main start --duration 2.5 --poll 0.5
+Шедулер запущен. Проверка задач каждые 0.5 с. Для остановки нажмите Ctrl+C.
+[2026-12-17 19:02:33] Задача #5 (copy) выполнена.
+[2026-12-17 19:02:34] Задача #5 (copy) выполнена.
+[2026-12-17 19:02:35] Задача #5 (copy) выполнена.
+Шедулер остановлен.
+[код возврата: 0]
+
+Проверка: файл demo/backup/hello_start.txt создан во время работы цикла шедулера.
+
+> python -m file_scheduler.main delete --id 5
+Задача #5 (copy) удалена.
+[код возврата: 0]
+
+======================================================================
+7. ЖУРНАЛ ВЫПОЛНЕННЫХ ЗАДАЧ (logs)
+======================================================================
+
+> python -m file_scheduler.main logs -n 20
+2026-12-17 19:02:29 | Задача #1 | copy | источник: demo/source/hello.txt | назначение: demo/backup | статус: SUCCESS | результат: demo\backup\hello.txt
+2026-12-17 19:02:29 | Задача #2 | move | источник: demo/source/hello.txt | назначение: demo/moved/hello.txt | статус: SUCCESS | результат: demo\moved\hello.txt
+2026-12-17 19:02:29 | Задача #3 | archive | источник: demo/source/docs | назначение: demo/archives | статус: SUCCESS | результат: demo\archives\docs.zip
+2026-12-17 19:02:29 | Задача #4 | delete | источник: demo/moved/hello.txt | назначение: - | статус: SUCCESS | результат: demo\moved\hello.txt
+2026-12-17 19:02:30 | Задача #5 | copy | источник: demo/source/missing.txt | назначение: demo/backup | статус: ERROR | источник не найден: demo\source\missing.txt
+2026-12-17 19:02:32 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_pending.txt | статус: SUCCESS | результат: demo\backup\hello_pending.txt
+2026-12-17 19:02:33 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_start.txt | статус: SUCCESS | результат: demo\backup\hello_start.txt
+2026-12-17 19:02:34 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_start.txt | статус: SUCCESS | результат: demo\backup\hello_start.txt
+2026-12-17 19:02:35 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_start.txt | статус: SUCCESS | результат: demo\backup\hello_start.txt
+[код возврата: 0]
+
+======================================================================
+8. УДАЛЕНИЕ ЗАДАЧИ (delete) И ИТОГОВЫЙ СПИСОК (view)
+======================================================================
+
+> python -m file_scheduler.main delete --id 4
+Задача #4 (delete) удалена.
+[код возврата: 0]
+
+> python -m file_scheduler.main view
+Всего задач: 3
+#1 | операция: copy (копирование)
+    расписание: daily:10:00 — ежедневно в 10:00
+    источник: demo/source/hello.txt
+    назначение: demo/backup
+    следующее выполнение: 2026-12-18T10:00:00
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: активна
+------------------------------------------------------------
+#2 | операция: move (перемещение)
+    расписание: weekly:fri:18:30 — еженедельно (пятница) в 18:30
+    источник: demo/source/hello.txt
+    назначение: demo/moved/hello.txt
+    следующее выполнение: 2026-12-18T18:30:00
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: активна
+------------------------------------------------------------
+#3 | операция: archive (архивирование)
+    расписание: monthly:1:09:00 — ежемесячно, 1-го числа в 09:00
+    источник: demo/source/docs
+    назначение: demo/archives
+    следующее выполнение: 2027-01-01T09:00:00
+    последнее выполнение: 2026-12-17T19:02:29
+    статус: активна
+[код возврата: 0]
+
+======================================================================
+9. СОДЕРЖИМОЕ ФАЙЛА ЗАДАЧ tasks.json
+======================================================================
+
+[
+  {
+    "id": 1,
+    "operation": "copy",
+    "source": "demo/source/hello.txt",
+    "schedule": "daily:10:00",
+    "destination": "demo/backup",
+    "enabled": true,
+    "created_at": "2026-12-17T19:02:28",
+    "last_run": "2026-12-17T19:02:29",
+    "next_run": "2026-12-18T10:00:00"
+  },
+  {
+    "id": 2,
+    "operation": "move",
+    "source": "demo/source/hello.txt",
+    "schedule": "weekly:fri:18:30",
+    "destination": "demo/moved/hello.txt",
+    "enabled": true,
+    "created_at": "2026-12-17T19:02:28",
+    "last_run": "2026-12-17T19:02:29",
+    "next_run": "2026-12-18T18:30:00"
+  },
+  {
+    "id": 3,
+    "operation": "archive",
+    "source": "demo/source/docs",
+    "schedule": "monthly:1:09:00",
+    "destination": "demo/archives",
+    "enabled": true,
+    "created_at": "2026-12-17T19:02:28",
+    "last_run": "2026-12-17T19:02:29",
+    "next_run": "2027-01-01T09:00:00"
+  }
+]
+
+======================================================================
+10. МОДУЛЬНЫЕ ТЕСТЫ (unittest)
+======================================================================
+
+> python -m unittest discover -s tests -v
+test_archive_default_destination (test_scheduler.FileOperationsTests.test_archive_default_destination) ... ok
+test_archive_directory (test_scheduler.FileOperationsTests.test_archive_directory) ... ok
+test_archive_file (test_scheduler.FileOperationsTests.test_archive_file) ... ok
+test_copy_directory (test_scheduler.FileOperationsTests.test_copy_directory) ... ok
+test_copy_file_to_directory (test_scheduler.FileOperationsTests.test_copy_file_to_directory) ... ok
+test_copy_file_to_new_path (test_scheduler.FileOperationsTests.test_copy_file_to_new_path) ... ok
+test_delete_file_and_directory (test_scheduler.FileOperationsTests.test_delete_file_and_directory) ... ok
+test_missing_source_raises (test_scheduler.FileOperationsTests.test_missing_source_raises) ... ok
+test_move_file (test_scheduler.FileOperationsTests.test_move_file) ... ok
+test_daily_after_time (test_scheduler.ScheduleTests.test_daily_after_time) ... ok
+test_daily_before_time (test_scheduler.ScheduleTests.test_daily_before_time) ... ok
+test_daily_exact_time_moves_to_next_day (test_scheduler.ScheduleTests.test_daily_exact_time_moves_to_next_day) ... ok
+test_describe_schedule (test_scheduler.ScheduleTests.test_describe_schedule) ... ok
+test_interval (test_scheduler.ScheduleTests.test_interval) ... ok
+test_invalid_schedules (test_scheduler.ScheduleTests.test_invalid_schedules) ... ok
+test_monthly_clamps_to_last_day (test_scheduler.ScheduleTests.test_monthly_clamps_to_last_day) ... ok
+test_monthly_current_month (test_scheduler.ScheduleTests.test_monthly_current_month) ... ok
+test_monthly_next_month (test_scheduler.ScheduleTests.test_monthly_next_month) ... ok
+test_once (test_scheduler.ScheduleTests.test_once) ... ok
+test_weekly_other_day (test_scheduler.ScheduleTests.test_weekly_other_day) ... ok
+test_weekly_same_day_after_time (test_scheduler.ScheduleTests.test_weekly_same_day_after_time) ... ok
+test_weekly_same_day_before_time (test_scheduler.ScheduleTests.test_weekly_same_day_before_time) ... ok
+test_add_task_and_persistence (test_scheduler.SchedulerTests.test_add_task_and_persistence) ... ok
+test_add_task_validation (test_scheduler.SchedulerTests.test_add_task_validation) ... ok
+test_once_task_disabled_after_run (test_scheduler.SchedulerTests.test_once_task_disabled_after_run) ... ok
+test_remove_task (test_scheduler.SchedulerTests.test_remove_task) ... ok
+test_run_copy_success_and_logging (test_scheduler.SchedulerTests.test_run_copy_success_and_logging) ... ok
+test_run_missing_source_logs_error (test_scheduler.SchedulerTests.test_run_missing_source_logs_error) ... ok
+test_run_pending_executes_only_due_tasks (test_scheduler.SchedulerTests.test_run_pending_executes_only_due_tasks) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.157s
+
+OK
+[код возврата: 0]
+

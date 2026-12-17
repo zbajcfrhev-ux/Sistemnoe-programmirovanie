@@ -1,0 +1,9 @@
+2026-12-17 19:02:29 | Задача #1 | copy | источник: demo/source/hello.txt | назначение: demo/backup | статус: SUCCESS | результат: demo\backup\hello.txt
+2026-12-17 19:02:29 | Задача #2 | move | источник: demo/source/hello.txt | назначение: demo/moved/hello.txt | статус: SUCCESS | результат: demo\moved\hello.txt
+2026-12-17 19:02:29 | Задача #3 | archive | источник: demo/source/docs | назначение: demo/archives | статус: SUCCESS | результат: demo\archives\docs.zip
+2026-12-17 19:02:29 | Задача #4 | delete | источник: demo/moved/hello.txt | назначение: - | статус: SUCCESS | результат: demo\moved\hello.txt
+2026-12-17 19:02:30 | Задача #5 | copy | источник: demo/source/missing.txt | назначение: demo/backup | статус: ERROR | источник не найден: demo\source\missing.txt
+2026-12-17 19:02:32 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_pending.txt | статус: SUCCESS | результат: demo\backup\hello_pending.txt
+2026-12-17 19:02:33 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_start.txt | статус: SUCCESS | результат: demo\backup\hello_start.txt
+2026-12-17 19:02:34 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_start.txt | статус: SUCCESS | результат: demo\backup\hello_start.txt
+2026-12-17 19:02:35 | Задача #5 | copy | источник: demo/backup/hello.txt | назначение: demo/backup/hello_start.txt | статус: SUCCESS | результат: demo\backup\hello_start.txt
