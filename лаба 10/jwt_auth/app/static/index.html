@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>JWT-авторизация</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="card">
+  <h1>JWT-авторизация</h1>
+  <p id="message"></p>
+
+  <div id="auth">
+    <div class="tabs">
+      <button onclick="showForm('login')">Вход</button>
+      <button onclick="showForm('register')">Регистрация</button>
+    </div>
+
+    <form id="login-form" onsubmit="login(event)">
+      <input id="login-username" placeholder="Логин" required>
+      <input id="login-password" type="password" placeholder="Пароль" required>
+      <button type="submit">Войти</button>
+    </form>
+
+    <form id="register-form" class="hidden" onsubmit="register(event)">
+      <input id="reg-username" placeholder="Логин" required>
+      <input id="reg-password" type="password" placeholder="Пароль" required>
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+  </div>
+
+  <div id="profile" class="hidden">
+    <h2 id="me-name"></h2>
+    <p>ID: <span id="me-id"></span></p>
+    <p>Логин: <span id="me-username"></span></p>
+    <p>Роль: <span id="me-role"></span></p>
+    <button onclick="loadUsers()">Показать пользователей (admin)</button>
+    <button onclick="logout()" class="danger">Выйти</button>
+    <ul id="users"></ul>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
